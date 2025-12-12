@@ -20,7 +20,7 @@ class BooleanGrid(override val width: Int, override val height: Int, initBlock: 
 
     constructor(width: Int, height: Int, default: Boolean): this(width, height, { _, _  -> default })
 
-    private val bitSet = BitSet(width * height).apply {
+    val bitSet = BitSet(width * height).apply {
         repeat(width * height) {
             set(it, initBlock(it % width, it / width))
         }
