@@ -1,8 +1,8 @@
 package com.github.ferinagy.adventOfCode
 
 fun main() {
-    val input = readInputLines(2025, "01-input")
-    val test1 = readInputLines(2025, "01-test1")
+    val input = readInputLines(2026, "01-input")
+    val test1 = readInputLines(2026, "01-test1")
 
     println("Part1:")
     part1(test1).println()
