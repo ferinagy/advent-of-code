@@ -27,9 +27,9 @@ private fun part2(input: List<String>): Long {
     return counts.takeLast(3).result()
 }
 
-private fun sortedSizes(input: List<String>): List<Pair<String, Int>> {
-    val counts = input.groupingBy { it }.eachCount().toList().sortedByDescending { it.second }
-    return counts
-}
+private fun sortedSizes(input: List<String>) = input.groupingBy { it }
+    .eachCount()
+    .toList()
+    .sortedByDescending { it.second }
 
 private fun List<Pair<String, Int>>.result(): Long = map { it.first.toLong() }.let { (a, b, c) -> a * b * c }
