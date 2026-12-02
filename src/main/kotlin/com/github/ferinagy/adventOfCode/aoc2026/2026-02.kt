@@ -34,14 +34,17 @@ private fun part2(input: String): Long {
 
 private fun solve(input: String): Long {
     var dist = 0L
+    var current = 'r'
     input.forEach { color ->
-        dist++
-        val current = dist % 6
-        val next = colors.indexOf(color)
-        dist += (next - current).mod(6)
+        dist += dists[current]!![color]!!
+        current = color
     }
 
     return dist
 }
 
 private const val colors = "roygbv"
+
+private val dists = colors.mapIndexed { i1, c1 ->
+    c1 to colors.mapIndexed { i2, c2 -> c2 to (1 + (i2 - i1 - 1).mod(6)) }.toMap()
+}.toMap()
