@@ -46,5 +46,5 @@ private fun solve(input: String): Long {
 private const val colors = "roygbv"
 
 private val dists = colors.mapIndexed { i1, c1 ->
-    c1 to colors.mapIndexed { i2, c2 -> c2 to (1 + (i2 - i1 - 1).mod(6)) }.toMap()
+    c1 to colors.mapIndexed { i2, c2 -> c2 to (1 + (i2 - i1 - 1).mod(colors.length)) }.toMap()
 }.toMap()
