@@ -24,9 +24,7 @@ fun main() {
     println()
     println("Part2:")
     part2(test2).println()
-    measureTime {
-        part2(input).println()
-    }.println()
+    part2(input).println()
 }
 
 private fun part1(input: List<String>): Long {
